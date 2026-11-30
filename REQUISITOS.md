@@ -17,7 +17,7 @@ Mapa de cada requisito del [documento del proyecto](<Contexto/ProyectoFinal8Sema
 | CHECK | 8 | 32 | ✅ | p. ej. [CK_Producto_precio_vs_costo](02_SQL/03_Alter_Constraints.sql#L36) |
 | UNIQUE | 4 | 20 | ✅ | p. ej. [UQ_Categoria_nombre](02_SQL/02_CrearTablas.sql#L14) |
 | Vistas | 6 | 6 | ✅ | [06_Vistas.sql](02_SQL/06_Vistas.sql) |
-| Stored Procedures | 8 | 16 | ✅ | [08_StoredProcedures.sql](02_SQL/08_StoredProcedures.sql) |
+| Stored Procedures | 8 | 17 | ✅ | [08_StoredProcedures.sql](02_SQL/08_StoredProcedures.sql) |
 | Functions | 4 | 7 | ✅ | [09_Functions.sql](02_SQL/09_Functions.sql) |
 | Triggers | 4 | 5 | ✅ | [10_Triggers.sql](02_SQL/10_Triggers.sql) |
 | Roles SQL Server | 4 | 4 | ✅ | [07_Seguridad.sql](02_SQL/07_Seguridad.sql#L58) |
@@ -26,7 +26,7 @@ Mapa de cada requisito del [documento del proyecto](<Contexto/ProyectoFinal8Sema
 | Formularios/módulos | 14 | 15 | ✅ | [03_WindowsForms/TecnoStore/Forms](03_WindowsForms/TecnoStore/Forms) |
 | Reportes | 5 | 5 | ✅ | [FrmReportes.cs](03_WindowsForms/TecnoStore/Forms/FrmReportes.cs) |
 | Reglas de negocio | 15 | 22 | ✅ | [ver tabla abajo](#14--reglas-de-negocio) |
-| Casos de prueba | 20 | 32 | ✅ | [12_Pruebas.sql](02_SQL/12_Pruebas.sql) |
+| Casos de prueba | 20 | 34 | ✅ | [12_Pruebas.sql](02_SQL/12_Pruebas.sql) |
 
 ---
 
