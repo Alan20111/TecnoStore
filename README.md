@@ -28,6 +28,8 @@ Tecnología obligatoria: **SQL Server + C# Windows Forms + Visual Studio** (ver 
    - si la base `TecnoStore` no existe, **la crea sola** con los datos demo (los mismos scripts de `02_SQL`, que van dentro del .exe).
 3. Entrar con `admin` y contraseña `1234`.
 
+Si en la PC ya había una base `TecnoStore` de una versión anterior (con otras contraseñas o sin las tablas nuevas), la app la **respalda** (`TecnoStore_antes_de_actualizar_….bak`, en la carpeta de respaldos de SQL Server) y la **vuelve a crear** sola. Y si un usuario de prueba se bloqueó por 5 intentos fallidos, al volver a abrir la app se desbloquea; los usuarios que el Administrador desactivó a mano se quedan como están.
+
 Solo hace falta tener **SQL Server** instalado (Express sirve). Si no lo encuentra, la app lo dice y ofrece abrir la página de descarga; después de instalarlo, se vuelve a abrir TecnoStore y la base se crea sola.
 
 ### Crear la base a mano en SQL Server Management Studio (opcional)

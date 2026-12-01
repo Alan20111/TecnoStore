@@ -53,8 +53,8 @@ namespace TecnoStore
                 if (arranque.Resultado != null)
                 {
                     Db.Servidor = arranque.Resultado.Servidor;
-                    if (arranque.Resultado.Aviso != null)
-                        Ui.Info("La base quedó lista. No se pudieron crear los usuarios por rol de SQL Server; la app funciona igual.\n\nDetalle: " + arranque.Resultado.Aviso);
+                    // Sin avisos que cerrar: si no se pudieron crear los logins por rol, la app funciona
+                    // igual con la conexión única, y una base vieja se actualiza (con respaldo) sin preguntar.
                     return true;
                 }
             }

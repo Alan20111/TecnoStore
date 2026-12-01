@@ -33,10 +33,12 @@ namespace TecnoStore.Data
         /// </summary>
         public static bool Existe(string servidor)
         {
-            var cs = new SqlConnectionStringBuilder
+            var b = new SqlConnectionStringBuilder
             {
                 DataSource = servidor, InitialCatalog = "master", IntegratedSecurity = true, ConnectTimeout = 10,
-            }.ConnectionString;
+            };
+            Db.SoloPruebas?.Invoke(b);
+            string cs = b.ConnectionString;
             using (var cn = new SqlConnection(cs))
             using (var cmd = new SqlCommand("SELECT DB_ID(N'TecnoStore')", cn))
             {
@@ -51,18 +53,20 @@ namespace TecnoStore.Data
         /// Windows no puede crear logins) la base queda lista igual en modo de
         /// conexión única y se informa el aviso.
         /// </summary>
-        public static Resultado Instalar(string servidor, Action<string> progreso)
+        public static Resultado Instalar(string servidor, Action<string> progreso, bool reemplazar = false)
         {
-            if (Existe(servidor))
+            if (!reemplazar && Existe(servidor))
                 throw new InvalidOperationException("La base TecnoStore ya existe en " + servidor + "; no se volvió a crear para no borrar sus datos.");
             var resultado = new Resultado();
-            var cs = new SqlConnectionStringBuilder
+            var b = new SqlConnectionStringBuilder
             {
                 DataSource = servidor,
                 InitialCatalog = "master",
                 IntegratedSecurity = true,
                 ConnectTimeout = 10,
-            }.ConnectionString;
+            };
+            Db.SoloPruebas?.Invoke(b);
+            string cs = b.ConnectionString;
 
             using (var cn = new SqlConnection(cs))
             {

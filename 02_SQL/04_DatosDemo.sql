@@ -193,7 +193,9 @@ INSERT INTO Configuracion (clave, valor, descripcion) VALUES
  ('MESES_GARANTIA_NUEVO','12','Meses de garantía para equipo nuevo'),
  ('MESES_GARANTIA_REACOND','6','Meses de garantía para equipo reacondicionado'),
  ('PREFIJO_VENTA','V-','Prefijo de folio de venta'),
- ('PREFIJO_ORDEN','OS-','Prefijo de folio de orden de servicio');
+ ('PREFIJO_ORDEN','OS-','Prefijo de folio de orden de servicio'),
+ -- La app compara este número: si la base es de una versión anterior, la vuelve a crear sola (con respaldo)
+ ('VERSION_BASE','2','Versión de los scripts con que se creó la base');
 GO
 
 /* =============================================================

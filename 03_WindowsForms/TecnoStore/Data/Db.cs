@@ -17,6 +17,12 @@ namespace TecnoStore.Data
         public static UsuarioSesion Sesion { get; set; }
 
         /// <summary>
+        /// Solo para pruebas automáticas fuera de Windows (donde no hay autenticación
+        /// de Windows): ajusta las conexiones del arranque y del instalador. En la app es null.
+        /// </summary>
+        public static Action<SqlConnectionStringBuilder> SoloPruebas;
+
+        /// <summary>
         /// Servidor de SQL Server elegido en la pantalla de inicio de sesión
         /// (localhost, .\SQLEXPRESS, NOMBRE-PC\INSTANCIA...). Si está vacío se usa
         /// el de App.config.
