@@ -76,6 +76,14 @@ const confirmar = (t, boton = 'Sí') => new Promise((ok) => {
   const el = ficha('Confirmar', `<div class="mensaje">${esc(t)}</div>`, [['No', '', () => { ok(false); return true; }], [boton, 'primary', () => { ok(true); return true; }]]);
   el.alCerrar = () => ok(false);
 });
+// Pregunta con la bolsita (Pregunta.cs en la app): para salir o cerrar la sesión
+const pregunta = (titulo, mensaje, si, no = 'Quedarme') => new Promise((ok) => {
+  const el = ficha('', `<div class="pregunta"><img src="/icono.svg" alt=""><h3>${esc(titulo)}</h3><p>${esc(mensaje)}</p></div>`,
+    [[no, '', () => { ok(false); return true; }], [si, 'primary', () => { ok(true); return true; }]]);
+  el.classList.add('suave'); el.querySelector('.ficha').classList.add('chica');
+  el.onclick = (e) => { if (e.target === el) { el.cerrar(); ok(false); } };
+  el.alCerrar = () => ok(false);
+});
 const preguntar = (titulo, etiqueta, boton) => new Promise((ok) => {
   const el = ficha(titulo, `<div class="field"><span>${esc(etiqueta)}</span><input maxlength="200"></div>`, [['Regresar', '', () => { ok(null); return true; }], [boton, 'primary', () => {
     const i = el.querySelector('input'); if (!i.value.trim()) { i.classList.add('invalid'); return false; } ok(i.value.trim()); return true; }]]);
@@ -214,7 +222,7 @@ function renderMain() {
       <div class="quien"><b>${esc(u.nombre)}</b><small>${esc(u.rol)} · ${esc(u.sucursal)}</small></div><button data-salir>Salir</button></header>
       <div class="vistas"></div><div class="content"></div></div></div>`);
   el.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => abrirModulo(b.dataset.m));
-  el.querySelector('[data-salir]').onclick = async () => { if (await confirmar('¿Cerrar la sesión?', 'Salir')) { await despedir(); state.token = state.user = null; document.onkeydown = null; renderLogin(); } };
+  el.querySelector('[data-salir]').onclick = async () => { if (await pregunta('¿Cerrar la sesión?', 'Regresarás a la pantalla para entrar. Lo que ya guardaste se queda guardado.', 'Cerrar sesión')) { await despedir(); state.token = state.user = null; document.onkeydown = null; renderLogin(); } };
   document.onkeydown = (ev) => {
     if (document.querySelector('.overlay')) return;
     const n = /^F(\d)$/.exec(ev.key);

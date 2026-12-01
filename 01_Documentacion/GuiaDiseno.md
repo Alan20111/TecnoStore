@@ -51,7 +51,7 @@ Basado en el lenguaje de **shadcn/ui** (familia de Vercel, Linear y Radix).
 
 **Lo que adaptamos a propósito.** El estilo original es compacto (botones de 36 px, letra de 14 px). Aquí se usan tamaños mayores porque es un programa de mostrador. El anillo de foco es gris medio y no línea fina, para que se distinga al usar el teclado. Los estados "todo bien" no llevan color: solo destaca lo que necesita atención.
 
-**Ícono.** Una bolsita de mandado blanca sobre un cuadro negro con esquina continua; se lee bien desde 16 px. Lo genera `scripts/generar_icono.py` (el .ico del programa, el PNG para animar y el favicon de la vista previa). Al arrancar gira mientras se prepara la base; al salir, la pantalla se aclara y la bolsita da dos vueltas con un "¡Hasta pronto!" (`Marca.Despedir`). Si Windows tiene apagadas las animaciones, se cierra sin ellas.
+**Ícono.** Una bolsita de mandado blanca sobre un cuadro negro con esquina continua; se lee bien desde 16 px. Lo genera `scripts/generar_icono.py` (el .ico del programa, el PNG para animar y el favicon de la vista previa). Al arrancar gira mientras se prepara la base. Para salir o cerrar la sesión no se usa el cuadro de Windows sino una pregunta propia (`Pregunta.cs`, `pregunta()` en la vista previa): fondo atenuado, tarjeta blanca con la bolsita, título grande y dos botones, "Quedarme" y el negro para salir. Al confirmar, la pantalla se aclara y la bolsita da dos vueltas con un "¡Hasta pronto!" (`Marca.Despedir`). Si Windows tiene apagadas las animaciones, se cierra sin ellas.
 
 **Se conserva del diseño anterior:** esquina continua (ξ = 0.6, `Forma.Continua`), barra de desplazamiento delgada, animaciones cortas (150 a 260 ms) que se apagan si Windows o el navegador piden reducir movimiento.
 

@@ -117,6 +117,11 @@ tbody tr { cursor: pointer; } tbody tr:hover td { background: var(--alt); } tr.s
 .logo { width: 30px; height: 30px; vertical-align: -6px; margin-right: 10px; }
 .login h1 .logo { width: 44px; height: 44px; vertical-align: -9px; }
 /* Despedida: se aclara, el ícono entra con resorte, da dos vueltas y se encoge */
+.ficha.chica { width: min(94vw, 460px); } .ficha.chica h2 { display: none; }
+.ficha.chica .pie { border-top: 0; padding-top: 4px; } .ficha.chica .pie .spacer { display: none; } .ficha.chica .pie button { flex: 1; }
+.overlay.suave { background: rgba(10,10,10,.32); backdrop-filter: blur(2px); }
+.pregunta { text-align: center; padding: 22px 6px 6px; } .pregunta img { width: 72px; height: 72px; }
+.pregunta h3 { font-size: 26px; margin: 14px 0 8px; letter-spacing: -.03em; } .pregunta p { margin: 0; color: var(--gray); font-size: 15.5px; }
 .despedida { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 18px; background: rgba(255,255,255,0); animation: velo 1.15s forwards; }
 .despedida img { width: 150px; height: 150px; animation: vueltas 1.15s cubic-bezier(.65,0,.35,1) forwards; }
 .despedida span { font-size: 22px; font-weight: 600; letter-spacing: -.02em; opacity: 0; animation: texto 1.15s forwards; }

@@ -364,8 +364,13 @@ csupervisor Supervisor Carlos Supervisor
 loperador Operador Luis Vendedor
 fconsulta Consulta Fernanda Analista
 smendez Operador Sofía Técnico
+dflores Operador Diego Técnico
+pruiz Operador Paola Vendedor
+rvega Supervisor Ricardo Almacenista
+hjuarez Operador Héctor Técnico
+vcruz Operador Valeria Vendedor
 
-(5 rows affected)
+(10 rows affected)
 folio fecha razon_social total
 ----- ----- ------------ -----
 C-0001 2026-04-01 10:00:00.0000000 Distribuidora Ingram Micro México 268000.00

@@ -22,7 +22,7 @@ namespace TecnoStore.Data
         /// Versión de los scripts que espera esta app (Configuracion.VERSION_BASE en
         /// 04_DatosDemo.sql). Súbanla cuando cambien tablas, datos demo o contraseñas.
         /// </summary>
-        public const int VersionBase = 2;
+        public const int VersionBase = 3;
 
         /// <summary>Usuarios de prueba: si se bloquearon por intentos fallidos, se desbloquean al abrir la app.</summary>
         private static readonly string[] UsuariosDemo = { "admin", "csupervisor", "loperador", "fconsulta", "smendez" };
@@ -146,8 +146,8 @@ namespace TecnoStore.Data
         {
             // "3 de 9": cuánto falta, sin nombres técnicos
             int i = Array.IndexOf(new[] { "01_CrearBase", "02_CrearTablas", "03_Alter_Constraints", "04_DatosDemo", "06_Vistas",
-                                          "08_StoredProcedures", "09_Functions", "10_Triggers", "07_Seguridad" }, script);
-            return (i + 1) + " de 9";
+                                          "08_StoredProcedures", "09_Functions", "10_Triggers", "13_HistorialDemo", "07_Seguridad" }, script);
+            return (i + 1) + " de 10";
         }
 
         /// <summary>null = no responde; true/false = responde y tiene (o no) la base TecnoStore.</summary>

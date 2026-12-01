@@ -38,7 +38,7 @@ OK: la refacción no entró
 === Proceso 3 · cancelación correcta de la venta recién hecha
 folio estado fecha_cancelacion motivo_cancelacion
 ----- ------ ----------------- ------------------
-V-01046 Cancelada 2026-12-01 18:10:48.1492622 Prueba de cancelación
+V-01046 Cancelada 2026-12-01 18:39:40.9781352 Prueba de cancelación
 stock_antes stock_despues
 ----------- -------------
 6 7

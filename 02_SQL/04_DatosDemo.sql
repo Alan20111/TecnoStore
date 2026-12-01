@@ -195,7 +195,7 @@ INSERT INTO Configuracion (clave, valor, descripcion) VALUES
  ('PREFIJO_VENTA','V-','Prefijo de folio de venta'),
  ('PREFIJO_ORDEN','OS-','Prefijo de folio de orden de servicio'),
  -- La app compara este número: si la base es de una versión anterior, la vuelve a crear sola (con respaldo)
- ('VERSION_BASE','2','Versión de los scripts con que se creó la base');
+ ('VERSION_BASE','3','Versión de los scripts con que se creó la base');
 GO
 
 /* =============================================================

@@ -73,6 +73,7 @@ Mapa de cada requisito del [documento del proyecto](<Contexto/ProyectoFinal8Sema
 | Proveedores / empleados | 10 | 10 / 12 | ✅ |
 | Encabezados | 40 | 45 ventas + 12 compras + 24 órdenes | ✅ |
 | Detalles | 100 | 122 de venta | ✅ |
+| Historial | — | 10 usuarios con último acceso (1 dado de baja) y 31 movimientos de auditoría: precios, inventario y cancelaciones — [13_HistorialDemo.sql](02_SQL/13_HistorialDemo.sql) | ✅ |
 
 ## 7.2 · Consultas — [05_Consultas.sql](02_SQL/05_Consultas.sql)
 
@@ -252,6 +253,7 @@ Exportación a CSV: [btnExportar](03_WindowsForms/TecnoStore/Forms/FrmReportes.c
 | 2 tipos de cambio sensibles | [precio/stock](02_SQL/10_Triggers.sql#L15), [cancelaciones](02_SQL/10_Triggers.sql#L41) |
 | Pantalla solo para perfiles autorizados | [FrmAuditoria](03_WindowsForms/TecnoStore/Forms/FrmAuditoria.cs) |
 | No se edita | [trg_Auditoria_SoloLectura](02_SQL/10_Triggers.sql#L86) + [DENY](02_SQL/07_Seguridad.sql#L92) |
+| Trae historial desde el inicio | [13_HistorialDemo.sql](02_SQL/13_HistorialDemo.sql): cambios de precio, ajustes de inventario y cancelaciones de los últimos meses |
 
 ## 17 · Casos de prueba — [12_Pruebas.sql](02_SQL/12_Pruebas.sql)
 

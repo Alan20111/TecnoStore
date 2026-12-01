@@ -355,7 +355,7 @@ en el escritorio, encuentra SQL Server y, si la base no existe, la crea con los 
 <li>Si la PC tiene varios servidores, en el inicio de sesión <b>Servidor (cambiar)</b> permite elegir otro.</li>
 <li>Para crear la base a mano: ejecutar en SQL Server Management Studio los scripts de <code>02_SQL</code> en este orden:
 <code>01_CrearBase</code>, <code>02_CrearTablas</code>, <code>03_Alter_Constraints</code>, <code>04_DatosDemo</code>, <code>06_Vistas</code>,
-<code>08_StoredProcedures</code>, <code>09_Functions</code>, <code>10_Triggers</code> y al final <code>07_Seguridad</code>.</li>
+<code>08_StoredProcedures</code>, <code>09_Functions</code>, <code>10_Triggers</code>, <code>13_HistorialDemo</code> y al final <code>07_Seguridad</code>.</li>
 </ol>
 <h2>2. Usuarios de prueba</h2>
 %s

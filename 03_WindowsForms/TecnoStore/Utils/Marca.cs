@@ -77,6 +77,7 @@ namespace TecnoStore.Utils
         public static void Despedir(Form f, Action fin)
         {
             if (!Animacion.Activas || f.WindowState == FormWindowState.Minimized) { fin(); return; }
+            f.Refresh();   // que la pregunta que se acaba de cerrar no salga en la foto
             Bitmap foto = null;
             try
             {

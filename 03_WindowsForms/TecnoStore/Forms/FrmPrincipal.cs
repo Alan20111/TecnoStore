@@ -218,7 +218,7 @@ namespace TecnoStore.Forms
             if (!despedido && e.CloseReason == CloseReason.UserClosing)
             {
                 e.Cancel = true;
-                if (Ui.Confirmar("¿Seguro que quieres salir de TecnoStore?", "Salir"))
+                if (Pregunta.Mostrar(this, "¿Salir de TecnoStore?", "Se cerrará el programa. Lo que ya guardaste se queda guardado.", "Salir"))
                     Marca.Despedir(this, () => { despedido = true; Close(); });
                 return;
             }
@@ -250,7 +250,7 @@ namespace TecnoStore.Forms
 
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
-            if (!Ui.Confirmar("¿Cerrar la sesión?", "Salir")) return;
+            if (!Pregunta.Mostrar(this, "¿Cerrar la sesión?", "Regresarás a la pantalla para entrar. Lo que ya guardaste se queda guardado.", "Cerrar sesión")) return;
             Marca.Despedir(this, () => { despedido = true; CerrarSesion = true; Db.Sesion = null; Close(); });
         }
 

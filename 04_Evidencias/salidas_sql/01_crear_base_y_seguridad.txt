@@ -8,6 +8,10 @@
 == 08_StoredProcedures
 == 09_Functions
 == 10_Triggers
+== 13_HistorialDemo
+usuarios    movimientos_auditados
+----------- ---------------------
+         10                    31
 == 07_Seguridad
 
 (5 rows affected)
@@ -30,7 +34,7 @@ Esperado: The EXECUTE permission was denied on the object 'usp_AjustarPrecio', d
 --- Supervisor: SÍ puede leer la auditoría, NO puede borrarla
 filas_auditoria
 ---------------
-              0
+             31
 
 (1 rows affected)
 

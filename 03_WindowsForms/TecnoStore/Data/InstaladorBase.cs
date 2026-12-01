@@ -18,7 +18,7 @@ namespace TecnoStore.Data
         private static readonly string[] Orden =
         {
             "01_CrearBase", "02_CrearTablas", "03_Alter_Constraints", "04_DatosDemo", "06_Vistas",
-            "08_StoredProcedures", "09_Functions", "10_Triggers", "07_Seguridad",
+            "08_StoredProcedures", "09_Functions", "10_Triggers", "13_HistorialDemo", "07_Seguridad",
         };
 
         public class Resultado

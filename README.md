@@ -44,7 +44,8 @@ Abrir cada archivo de `02_SQL/` y ejecutarlo (F5) **en este orden**:
 6. `08_StoredProcedures.sql`
 7. `09_Functions.sql`
 8. `10_Triggers.sql`
-9. `07_Seguridad.sql` (va al final porque da permisos sobre los procedimientos; requiere modo de autenticación mixto, ver abajo)
+9. `13_HistorialDemo.sql` (usuarios de los demás empleados y la bitácora de auditoría de los últimos meses)
+10. `07_Seguridad.sql` (va al final porque da permisos sobre los procedimientos; requiere modo de autenticación mixto, ver abajo)
 
 Opcionales, para demostrar: `05_Consultas.sql` (40 consultas), `11_Transacciones.sql` (los 4 procesos con éxito y ROLLBACK) y `12_Pruebas.sql` (34 casos automáticos; ejecútenlo sobre una base recién creada y al final muestra cuántos pasan).
 
