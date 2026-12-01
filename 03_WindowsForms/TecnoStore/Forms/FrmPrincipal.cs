@@ -42,11 +42,13 @@ namespace TecnoStore.Forms
         private MenuLateral menu;
         private Segmentos segVistas;
         private Modulo actual;
+        private bool despedido;   // ya se mostró la despedida: ahora sí cierra
 
         public FrmPrincipal()
         {
             InitializeComponent();
             Animacion.Fundido(this);
+            if (Marca.Icono != null) Icon = Marca.Icono;
             Forma.VentanaModerna(this, Tema.Carbon, Tema.Texto);
             var s = Db.Sesion;
             bool ajusta = s.Puede(Capacidad.AjustarStock) || s.Puede(Capacidad.AjustarPrecio);
@@ -210,6 +212,19 @@ namespace TecnoStore.Forms
             if (segVistas != null) segVistas.Activo = m.Vistas.IndexOf(vista);
         }
 
+        /// <summary>Al cerrar la ventana: ¿seguro?, y se despide con el ícono girando.</summary>
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (!despedido && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                if (Ui.Confirmar("¿Seguro que quieres salir de TecnoStore?", "Salir"))
+                    Marca.Despedir(this, () => { despedido = true; Close(); });
+                return;
+            }
+            base.OnFormClosing(e);
+        }
+
         // F1, F2, F3… abren los módulos en el orden del menú; Esc regresa al Inicio
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
@@ -236,9 +251,7 @@ namespace TecnoStore.Forms
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
             if (!Ui.Confirmar("¿Cerrar la sesión?", "Salir")) return;
-            CerrarSesion = true;
-            Db.Sesion = null;
-            Close();
+            Marca.Despedir(this, () => { despedido = true; CerrarSesion = true; Db.Sesion = null; Close(); });
         }
 
         // Círculo con las iniciales del usuario

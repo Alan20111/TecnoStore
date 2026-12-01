@@ -195,7 +195,7 @@ Todos funcionan con varias filas (`inserted`/`deleted` como conjuntos).
 
 | Requisito | Dónde |
 |---|---|
-| Cadena de conexión centralizada | [App.config](03_WindowsForms/TecnoStore/App.config) · [Db.CadenaConexion](03_WindowsForms/TecnoStore/Data/Db.cs#L14) |
+| Cadena de conexión centralizada | [App.config](03_WindowsForms/TecnoStore/App.config) · [Db.CadenaConexion](03_WindowsForms/TecnoStore/Data/Db.cs#L14) · sin configurar: [Arranque](03_WindowsForms/TecnoStore/Data/Arranque.cs) encuentra SQL Server y crea la base |
 | SqlConnection + `using` | [Db.Consulta](03_WindowsForms/TecnoStore/Data/Db.cs#L57) |
 | Siempre con parámetros | [Db.P](03_WindowsForms/TecnoStore/Data/Db.cs#L106) |
 | Capa de datos separada | [Data/Repositorios.cs](03_WindowsForms/TecnoStore/Data/Repositorios.cs) |

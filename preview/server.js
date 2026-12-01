@@ -470,11 +470,27 @@ const rutas = {
 
   'GET /api/auditoria': async ({ user }) => {
     exige(user, 'ver_auditoria');
-    return q(`SELECT TOP 300 fecha, usuario_app, usuario, tabla, operacion, id_registro, valor_anterior, valor_nuevo, motivo FROM Auditoria ORDER BY id_auditoria DESC`);
+    // Igual que AuditoriaRepository en C#: "precio_venta=249.00" se muestra como $249.00
+    return q(`SELECT TOP 300 a.fecha, a.usuario_app, a.usuario AS login_sql, a.tabla, a.operacion, a.id_registro,
+                       -- Se guarda campo=valor (así la auditoría dice qué campo cambió); aquí se muestra en palabras
+                       CONCAT(CASE c.campo WHEN 'precio_venta' THEN 'Precio' WHEN 'stock_actual' THEN 'Existencias'
+                                           WHEN 'estado' THEN 'Estado' ELSE a.tabla END, ' · ', COALESCE(p.nombre, v.folio)) AS que_cambio,
+                       CASE WHEN c.campo = 'precio_venta' THEN FORMAT(TRY_CAST(c.antes AS DECIMAL(12, 2)), 'C', 'es-MX') ELSE c.antes END AS valor_anterior,
+                       CASE WHEN c.campo = 'precio_venta' THEN FORMAT(TRY_CAST(c.despues AS DECIMAL(12, 2)), 'C', 'es-MX') ELSE c.despues END AS valor_nuevo,
+                       a.motivo
+                FROM Auditoria a
+                CROSS APPLY (SELECT LEFT(a.valor_nuevo, NULLIF(CHARINDEX('=', a.valor_nuevo), 0) - 1) AS campo,
+                                    SUBSTRING(a.valor_anterior, CHARINDEX('=', a.valor_anterior) + 1, 500) AS antes0,
+                                    SUBSTRING(a.valor_nuevo, CHARINDEX('=', a.valor_nuevo) + 1, 500) AS despues0) b
+                CROSS APPLY (SELECT b.campo, LEFT(b.antes0, ISNULL(NULLIF(CHARINDEX(';', b.antes0), 0) - 1, 500)) AS antes,
+                                    LEFT(b.despues0, ISNULL(NULLIF(CHARINDEX(';', b.despues0), 0) - 1, 500)) AS despues) c
+                LEFT JOIN Producto p ON a.tabla = 'Producto' AND p.id_producto = a.id_registro
+                LEFT JOIN Venta v ON a.tabla = 'Venta' AND v.id_venta = a.id_registro
+                ORDER BY a.id_auditoria DESC`);
   },
 };
 
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.png': 'image/png' };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);

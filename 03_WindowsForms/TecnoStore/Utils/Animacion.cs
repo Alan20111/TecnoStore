@@ -11,7 +11,9 @@ namespace TecnoStore.Utils
     /// </summary>
     public static class Animacion
     {
-        public static bool Activas => SystemInformation.UIEffectsEnabled;
+        /// <summary>Para pruebas: obliga a animar (o no) sin importar Windows.</summary>
+        public static bool? Forzar;
+        public static bool Activas => Forzar ?? SystemInformation.UIEffectsEnabled;
 
         /// <summary>Salida suave (ease-out cúbica): rápida al inicio, frena al final.</summary>
         public static double Salida(double t) => 1 - Math.Pow(1 - t, 3);

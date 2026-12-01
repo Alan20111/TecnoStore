@@ -19,7 +19,7 @@ namespace TecnoStore.Forms
         {
             InitializeComponent();
             Ui.Grid(dgvAuditoria);
-            Ui.Mostrar(dgvAuditoria, "fecha", "usuario_app", "tabla=Qué cambió", "valor_anterior", "valor_nuevo", "motivo");
+            Ui.Mostrar(dgvAuditoria, "fecha", "usuario_app", "que_cambio=Qué cambió", "valor_anterior", "valor_nuevo", "motivo");
             segPeriodo.Activo = 2;
             segPeriodo.Elegido += i => Refrescar();
             segTabla.Elegido += i => Refrescar();

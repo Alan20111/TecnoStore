@@ -44,15 +44,15 @@ cp 03_WindowsForms/TecnoStore/bin/Release/net48/TecnoStore.exe \
 cat > "$SALIDA/TecnoStore/LEEME.txt" <<EOF
 TecnoStore $VERSION - Sistema Integral de Gestion (Windows Forms, .NET Framework 4.8)
 
-Requisitos
-  - Windows 10 u 11 (trae .NET Framework 4.8).
-  - SQL Server (Express sirve). Si la base TecnoStore no existe en el
-    servidor que escriban, la app ofrece crearla con los datos demo.
+Como usarlo
+  - Abran TecnoStore.exe. No hay nada que configurar: se instala en
+    %LOCALAPPDATA%\Programs\TecnoStore, deja el acceso TecnoStore en el
+    escritorio, encuentra SQL Server y crea la base con los datos demo.
+  - Solo hace falta Windows 10 u 11 y SQL Server (Express sirve).
 
-Servidor
-  - En la pantalla de inicio de sesion escriban su servidor de SQL Server:
-    localhost, .\SQLEXPRESS o NOMBRE-PC\INSTANCIA. Se recuerda para la
-    proxima vez. Usa autenticacion de Windows.
+Servidor (solo si hiciera falta)
+  - En el inicio de sesion, "Servidor (cambiar)" permite escribir otro:
+    localhost, .\SQLEXPRESS o NOMBRE-PC\INSTANCIA. Se recuerda.
   - TecnoStore.exe.config es opcional: sirve para cambiar el servidor por
     defecto o usar un login de SQL Server por rol (ModoConexion=Roles).
 
@@ -70,16 +70,14 @@ cat > "$SALIDA/notas.md" <<EOF
 
 $CAMBIOS
 
-## Descarga
+## Cómo usarlo
 
-- **$ZIP** (recomendado): \`TecnoStore.exe\`, su configuración \`TecnoStore.exe.config\` y \`LEEME.txt\`.
-- **TecnoStore.exe**: solo el ejecutable; funciona sin el \`.config\`.
+1. Descarguen **TecnoStore.exe** y ábranlo. No hay nada que configurar: se instala solo, deja el acceso **TecnoStore** en el escritorio, encuentra SQL Server y crea la base con los datos demo.
+2. Entren con `admin` y contraseña `1234` (también `csupervisor`, `loperador`, `fconsulta`).
 
-## Antes de abrirlo
+Solo se necesita SQL Server instalado (Express sirve). Si no está, la app lo avisa y ofrece abrir la página de descarga.
 
-1. Tener SQL Server instalado (Express sirve). Si la base \`TecnoStore\` no existe, la app ofrece crearla al iniciar sesión; también se puede crear con los scripts de \`02_SQL\` en SSMS ([README](https://github.com/$REPO#en-windows-paso-a-paso)).
-2. En la pantalla de inicio de sesión escribir su servidor (\`localhost\`, \`.\\SQLEXPRESS\` o \`NOMBRE-PC\\INSTANCIA\`).
-3. Entrar con \`admin\` y contraseña \`1234\` (también \`csupervisor\`, \`loperador\`, \`fconsulta\`).
+El **$ZIP** trae además `TecnoStore.exe.config` (opcional, para conectar cada rol con su login de SQL Server) y `LEEME.txt`.
 
 > Compilado con el SDK de .NET desde macOS (commit $(git rev-parse --short HEAD)).
 EOF

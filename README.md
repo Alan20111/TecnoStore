@@ -19,7 +19,18 @@ Tecnología obligatoria: **SQL Server + C# Windows Forms + Visual Studio** (ver 
 
 ## En Windows: paso a paso
 
-### 1. Crear la base en SQL Server Management Studio
+### Lo más rápido: solo abrir el .exe
+
+1. Descarguen **`TecnoStore.exe`** del [último release](https://github.com/Alan20111/TecnoStore/releases/latest) y ábranlo con doble clic.
+2. No hay nada que configurar. La primera vez TecnoStore:
+   - se instala en `%LOCALAPPDATA%\Programs\TecnoStore` (no pide permisos de administrador) y deja el acceso **TecnoStore** con su ícono en el **escritorio** y en el menú Inicio;
+   - busca SQL Server en la PC (el que usaron la última vez, `localhost`, `.\SQLEXPRESS`, LocalDB y las instancias que Windows tiene registradas);
+   - si la base `TecnoStore` no existe, **la crea sola** con los datos demo (los mismos scripts de `02_SQL`, que van dentro del .exe).
+3. Entrar con `admin` y contraseña `1234`.
+
+Solo hace falta tener **SQL Server** instalado (Express sirve). Si no lo encuentra, la app lo dice y ofrece abrir la página de descarga; después de instalarlo, se vuelve a abrir TecnoStore y la base se crea sola.
+
+### Crear la base a mano en SQL Server Management Studio (opcional)
 
 Abrir cada archivo de `02_SQL/` y ejecutarlo (F5) **en este orden**:
 
@@ -35,16 +46,11 @@ Abrir cada archivo de `02_SQL/` y ejecutarlo (F5) **en este orden**:
 
 Opcionales, para demostrar: `05_Consultas.sql` (40 consultas), `11_Transacciones.sql` (los 4 procesos con éxito y ROLLBACK) y `12_Pruebas.sql` (34 casos automáticos; ejecútenlo sobre una base recién creada y al final muestra cuántos pasan).
 
-### 2. Abrir y ejecutar la aplicación
-
-**Sin Visual Studio:** descarguen `TecnoStore-vX.Y-win.zip` del [último release](https://github.com/Alan20111/TecnoStore/releases/latest), descompriman y abran `TecnoStore.exe`. En la pantalla de inicio de sesión escriban su servidor (`localhost`, `.\SQLEXPRESS` o `NOMBRE-PC\INSTANCIA`); se recuerda para la próxima vez. Si en ese servidor no existe la base `TecnoStore`, la app ofrece crearla con los datos demo (los scripts de `02_SQL` vienen dentro del `.exe`), así que no es obligatorio usar SSMS. Cada cambio al proyecto publica un release nuevo.
-
-**Con Visual Studio:**
-
+### Desde el código (Visual Studio)
 
 1. Abrir `03_WindowsForms/TecnoStore.sln` con **Visual Studio 2022** (o 2019) que tenga la carga de trabajo **"Desarrollo de escritorio de .NET"**.
-2. Al abrir la app, escribir su servidor en el inicio de sesión (`localhost`, `.\SQLEXPRESS`…). Usa autenticación de Windows. `App.config` solo define el servidor por defecto y el modo de conexión por roles.
-3. **F5**. Entrar con un usuario demo (contraseña de todos: `1234`):
+2. **F5**. Igual que el .exe, encuentra SQL Server y crea la base si falta (desde Visual Studio no se instala ni crea accesos). Si su servidor es otro, se cambia en **Servidor (cambiar)** del inicio de sesión. `App.config` solo define el servidor por defecto y el modo de conexión por roles.
+3. Entrar con un usuario demo (contraseña de todos: `1234`):
 
 | Usuario | Rol | Qué puede hacer |
 |---|---|---|

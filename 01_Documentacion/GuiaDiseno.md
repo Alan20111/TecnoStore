@@ -51,6 +51,8 @@ Basado en el lenguaje de **shadcn/ui** (familia de Vercel, Linear y Radix).
 
 **Lo que adaptamos a propósito.** El estilo original es compacto (botones de 36 px, letra de 14 px). Aquí se usan tamaños mayores porque es un programa de mostrador. El anillo de foco es gris medio y no línea fina, para que se distinga al usar el teclado. Los estados "todo bien" no llevan color: solo destaca lo que necesita atención.
 
+**Ícono.** Una bolsita de mandado blanca sobre un cuadro negro con esquina continua; se lee bien desde 16 px. Lo genera `scripts/generar_icono.py` (el .ico del programa, el PNG para animar y el favicon de la vista previa). Al arrancar gira mientras se prepara la base; al salir, la pantalla se aclara y la bolsita da dos vueltas con un "¡Hasta pronto!" (`Marca.Despedir`). Si Windows tiene apagadas las animaciones, se cierra sin ellas.
+
 **Se conserva del diseño anterior:** esquina continua (ξ = 0.6, `Forma.Continua`), barra de desplazamiento delgada, animaciones cortas (150 a 260 ms) que se apagan si Windows o el navegador piden reducir movimiento.
 
 ---
@@ -121,6 +123,7 @@ Ocultar no basta. Si alguien llama la operación de todos modos, SQL Server la r
 | Lista con buscador | `Sencillo.Barra`, `BuscarAlEscribir`, `Abrir` | `lista()` |
 | Aviso que se va solo | `Ui.Aviso` | `aviso()` |
 | Menú lateral | `Utils/MenuLateral.cs` | `.lateral` |
+| Ícono, arranque y despedida | `Utils/Marca.cs`, `Forms/FrmArranque.cs` | `despedir()`, `favicon.ico` |
 
 Los formularios siguen abriéndose en el diseñador de Visual Studio: los controles y eventos están en su `.Designer.cs` y `Sencillo` los acomoda al ejecutar.
 

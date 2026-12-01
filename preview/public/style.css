@@ -41,7 +41,7 @@ label.check { display: flex; align-items: center; gap: 10px; min-height: 36px; }
 #app { height: 100vh; }
 .app { height: 100%; display: grid; grid-template-columns: 250px 1fr; }
 .lateral { background: var(--alt); border-right: 1px solid var(--hairline); padding: 0 12px; }
-.lateral .marca { font-size: 23px; font-weight: 600; letter-spacing: -.03em; padding: 22px 12px 18px; }
+.lateral .marca { display: flex; align-items: center; font-size: 23px; font-weight: 600; letter-spacing: -.03em; padding: 22px 12px 18px; }
 .lateral button { display: flex; width: 100%; align-items: center; gap: 14px; min-height: 54px; padding: 0 14px; margin-bottom: 4px; background: transparent; box-shadow: none; font-size: 17px; text-align: left; }
 .lateral button:hover { background: var(--canvas); } .lateral button.active { background: var(--ink-soft); color: #fafafa; }
 .lateral button span { flex: 1; } .lateral button kbd { font: 12.5px var(--font); color: var(--gray); } .lateral button.active kbd { color: #a3a3a3; }
@@ -114,6 +114,15 @@ tbody tr { cursor: pointer; } tbody tr:hover td { background: var(--alt); } tr.s
 .barrasH { display: flex; flex-direction: column; gap: 12px; } .bh { display: grid; grid-template-columns: 130px 1fr 60px; gap: 12px; align-items: center; } .bh span { color: var(--gray); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bh div { height: 14px; background: var(--canvas); border-radius: 7px; overflow: hidden; } .bh i { display: block; height: 100%; background: var(--ink); border-radius: 7px; } .bh b { text-align: right; font-weight: 500; }
 .compacta td { padding: 8px 12px; } .compacta th { padding: 8px 12px; }
 
+.logo { width: 30px; height: 30px; vertical-align: -6px; margin-right: 10px; }
+.login h1 .logo { width: 44px; height: 44px; vertical-align: -9px; }
+/* Despedida: se aclara, el ícono entra con resorte, da dos vueltas y se encoge */
+.despedida { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 18px; background: rgba(255,255,255,0); animation: velo 1.15s forwards; }
+.despedida img { width: 150px; height: 150px; animation: vueltas 1.15s cubic-bezier(.65,0,.35,1) forwards; }
+.despedida span { font-size: 22px; font-weight: 600; letter-spacing: -.02em; opacity: 0; animation: texto 1.15s forwards; }
+@keyframes velo { 0% { background: rgba(255,255,255,0); } 35% { background: rgba(255,255,255,.94); } 100% { background: #fff; } }
+@keyframes vueltas { 0% { transform: scale(.3) rotate(0); } 35% { transform: scale(1.04) rotate(200deg); } 72% { transform: scale(1) rotate(520deg); } 100% { transform: scale(0) rotate(720deg); } }
+@keyframes texto { 25% { opacity: 0; } 50% { opacity: 1; } 72% { opacity: 1; } 100% { opacity: 0; } }
 .sin-animacion *, .sin-animacion { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media (max-width: 1080px) { .app { grid-template-columns: 76px 1fr; } .lateral button span, .lateral button kbd, .lateral .marca { display: none; } .lateral { padding-top: 14px; } .lateral button { justify-content: center; } .vender, .mitades, .dos { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } .fila { flex-wrap: wrap; } .grande { flex-basis: 40%; min-height: 130px; } .aviso { left: 50%; } }

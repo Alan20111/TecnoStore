@@ -349,12 +349,13 @@ def manual(d):
 botones; antes de entregar, sustituyan las imágenes por capturas de la aplicación en Windows.</div>
 <h2>1. Instalación</h2>
 <ol>
-<li>En SQL Server Management Studio, abrir y ejecutar (F5) los scripts de la carpeta <code>02_SQL</code> en este orden:
+<li>Tener SQL Server instalado (Express sirve).</li>
+<li>Abrir <code>TecnoStore.exe</code>. No hay nada que configurar: la primera vez se instala solo, deja el acceso <b>TecnoStore</b>
+en el escritorio, encuentra SQL Server y, si la base no existe, la crea con los datos demo mientras la bolsita del ícono gira.</li>
+<li>Si la PC tiene varios servidores, en el inicio de sesión <b>Servidor (cambiar)</b> permite elegir otro.</li>
+<li>Para crear la base a mano: ejecutar en SQL Server Management Studio los scripts de <code>02_SQL</code> en este orden:
 <code>01_CrearBase</code>, <code>02_CrearTablas</code>, <code>03_Alter_Constraints</code>, <code>04_DatosDemo</code>, <code>06_Vistas</code>,
 <code>08_StoredProcedures</code>, <code>09_Functions</code>, <code>10_Triggers</code> y al final <code>07_Seguridad</code>.</li>
-<li>Abrir <code>03_WindowsForms/TecnoStore.sln</code> con Visual Studio 2019 o 2022 (carga de trabajo "Desarrollo de escritorio de .NET").</li>
-<li>En <code>App.config</code>, revisar la cadena <code>Unica</code>: <code>Server=localhost</code> o <code>Server=.\\SQLEXPRESS</code> según su instalación.</li>
-<li>Presionar F5.</li>
 </ol>
 <h2>2. Usuarios de prueba</h2>
 %s
@@ -379,7 +380,7 @@ botones; antes de entregar, sustituyan las imágenes por capturas de la aplicaci
         'Escribir usuario y contraseña y presionar <b>Entrar</b> (o Enter).',
         'Si hay que cambiar el servidor de SQL Server, tocar <b>Servidor (cambiar)</b>.',
         'Si la contraseña es incorrecta 5 veces seguidas, el usuario se bloquea; un Administrador lo reactiva en Configuración → Usuarios.',
-        '<b>Salir</b> (arriba a la derecha) cierra la sesión.'])
+        '<b>Salir</b> (arriba a la derecha) cierra la sesión; cerrar la ventana pregunta si de verdad quieren salir y se despide con la bolsita girando.'])
     h += seccion('5. Inicio', '19_inicio_admin', 'Inicio', [
         'Los botones grandes son lo que cada perfil hace todos los días: Nueva venta, Recibir equipo, Llegó mercancía, Buscar producto…',
         'Los números de abajo también son botones: llevan a su pantalla.'])

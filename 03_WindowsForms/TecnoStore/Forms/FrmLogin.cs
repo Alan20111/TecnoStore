@@ -15,8 +15,7 @@ namespace TecnoStore.Forms
     /// </summary>
     public partial class FrmLogin : Form
     {
-        private static readonly string ArchivoServidor = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TecnoStore", "servidor.txt");
+        private static string ArchivoServidor => Arranque.ArchivoServidor;
 
         private readonly PanelCampos campos;
         private readonly Label lblServidorActual = new Label { AutoSize = false, ForeColor = Tema.Navegacion, Cursor = Cursors.Hand, TextAlign = ContentAlignment.MiddleCenter };
@@ -47,9 +46,11 @@ namespace TecnoStore.Forms
 
         private void FrmLogin_Load(object sender, EventArgs e)
         {
+            // El arranque ya encontró el servidor; si no, el último usado o el de la configuración
             string guardado = null;
             try { if (File.Exists(ArchivoServidor)) guardado = File.ReadAllText(ArchivoServidor).Trim(); } catch { /* sin servidor guardado */ }
-            txtServidor.Text = string.IsNullOrEmpty(guardado) ? Db.ServidorConfigurado() : guardado;
+            txtServidor.Text = !string.IsNullOrEmpty(Db.Servidor) ? Db.Servidor : string.IsNullOrEmpty(guardado) ? Db.ServidorConfigurado() : guardado;
+            if (string.IsNullOrEmpty(Db.Servidor)) MostrarServidor();   // no se encontró: que lo escriban
             lblServidorActual.Text = "Servidor: " + txtServidor.Text + "  (cambiar)";
             txtUsuario.Select();
         }

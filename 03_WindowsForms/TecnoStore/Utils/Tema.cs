@@ -89,6 +89,7 @@ namespace TecnoStore.Utils
                 f.BackColor = Fondo;
                 f.Font = Fuente;
                 f.ForeColor = Texto;
+                if (Marca.Icono != null) f.Icon = Marca.Icono;
             }
             foreach (Control c in raiz.Controls) Estilo(c);
         }

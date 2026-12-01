@@ -31,6 +31,16 @@ const tiene = (cap) => !!state.user?.caps?.includes(cap);
 const ES_COSTO = /costo|margen|utilidad|valor_inventario/i;
 
 /* ---------- piezas (equivalen a Utils/Sencillo.cs) ---------- */
+// Despedida (Marca.Despedir en C#): la pantalla se aclara y el ícono da dos vueltas mientras se encoge
+function despedir() {
+  return new Promise((listo) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return listo();
+    const el = h('<div class="despedida"><img src="/icono.svg" alt=""><span>¡Hasta pronto!</span></div>');
+    document.body.append(el);
+    setTimeout(() => { el.remove(); listo(); }, 1150);
+  });
+}
+
 // Aviso breve que no interrumpe
 function aviso(texto) {
   document.querySelector('.aviso')?.remove();
@@ -150,7 +160,7 @@ const dosZonas = (izq, der) => { const el = h('<div class="dos"></div>'); el.app
 /* ---------- FrmLogin ---------- */
 function renderLogin() {
   $app.innerHTML = '';
-  const el = h(`<div class="login"><form autocomplete="off"><h1>TecnoStore</h1>
+  const el = h(`<div class="login"><form autocomplete="off"><h1><img class="logo" src="/icono.svg" alt="">TecnoStore</h1>
     <div class="field"><span>Usuario</span><input name="usuario" required></div>
     <div class="field"><span>Contraseña</span><input name="contrasena" type="password" required></div>
     <div class="error"></div><button class="primary">Entrar</button>
@@ -198,13 +208,13 @@ const iniciales = (n) => (n || '?').split(' ').filter(Boolean).slice(0, 2).map((
 function renderMain() {
   const u = state.user, mods = modulosDelRol();
   $app.innerHTML = '';
-  const el = h(`<div class="app"><aside class="lateral"><div class="marca">TecnoStore</div>
+  const el = h(`<div class="app"><aside class="lateral"><div class="marca"><img class="logo" src="/icono.svg" alt="">TecnoStore</div>
       ${mods.map(([k, t], i) => `<button data-m="${k}">${icono(k)}<span>${esc(t)}</span><kbd>F${i + 1}</kbd></button>`).join('')}</aside>
     <div class="principal"><header class="encabezado"><h2></h2><span class="spacer"></span><div class="avatar">${esc(iniciales(u.nombre))}</div>
       <div class="quien"><b>${esc(u.nombre)}</b><small>${esc(u.rol)} · ${esc(u.sucursal)}</small></div><button data-salir>Salir</button></header>
       <div class="vistas"></div><div class="content"></div></div></div>`);
   el.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => abrirModulo(b.dataset.m));
-  el.querySelector('[data-salir]').onclick = async () => { if (await confirmar('¿Cerrar la sesión?', 'Salir')) { state.token = state.user = null; document.onkeydown = null; renderLogin(); } };
+  el.querySelector('[data-salir]').onclick = async () => { if (await confirmar('¿Cerrar la sesión?', 'Salir')) { await despedir(); state.token = state.user = null; document.onkeydown = null; renderLogin(); } };
   document.onkeydown = (ev) => {
     if (document.querySelector('.overlay')) return;
     const n = /^F(\d)$/.exec(ev.key);
@@ -609,7 +619,7 @@ async function renderAuditoria(c) {
   const p = seg(['Hoy', '7 días', '30 días', 'Todo'], 2, () => pintar()), t = seg(['Todo', 'Productos', 'Ventas'], 0, () => pintar());
   const pintar = () => {
     const lim = new Date(); lim.setHours(0, 0, 0, 0); lim.setDate(lim.getDate() - [0, 7, 30, 3650][p.activo]);
-    c.querySelector('.tabla').replaceChildren(grid([{ t: 'Fecha', k: 'fecha', f: datetime }, { t: 'Usuario', k: 'usuario_app' }, { t: 'Qué cambió', k: 'tabla' }, { t: 'Antes', k: 'valor_anterior' }, { t: 'Después', k: 'valor_nuevo' }, { t: 'Motivo', k: 'motivo' }],
+    c.querySelector('.tabla').replaceChildren(grid([{ t: 'Fecha', k: 'fecha', f: datetime }, { t: 'Usuario', k: 'usuario_app' }, { t: 'Qué cambió', k: 'que_cambio' }, { t: 'Antes', k: 'valor_anterior' }, { t: 'Después', k: 'valor_nuevo' }, { t: 'Motivo', k: 'motivo' }],
       rows.filter((r) => new Date(r.fecha) >= lim && (!t.activo || r.tabla === ['', 'Producto', 'Venta'][t.activo]))));
   };
   c.firstElementChild.append(p, t); pintar();

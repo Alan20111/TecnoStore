@@ -10,7 +10,7 @@
     <LangVersion>7.3</LangVersion>
     <RootNamespace>TecnoStore</RootNamespace>
     <AssemblyName>TecnoStore</AssemblyName>
-    <ApplicationIcon />
+    <ApplicationIcon>TecnoStore.ico</ApplicationIcon>
     <StartupObject>TecnoStore.Program</StartupObject>
   </PropertyGroup>
 
@@ -24,6 +24,8 @@
   <!-- Los scripts de 02_SQL viajan dentro del .exe para poder crear la base
        desde la pantalla de inicio de sesión (Data/InstaladorBase.cs). -->
   <ItemGroup>
+    <EmbeddedResource Include="TecnoStore.ico" LogicalName="TecnoStore.ico" />
+    <EmbeddedResource Include="TecnoStore.png" LogicalName="TecnoStore.png" />
     <EmbeddedResource Include="..\..\02_SQL\*.sql" LogicalName="Scripts.%(Filename)%(Extension)" Link="Scripts\%(Filename)%(Extension)" />
   </ItemGroup>
 

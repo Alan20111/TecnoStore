@@ -105,7 +105,7 @@ namespace TecnoStore.Utils
 
         // Columnas de texto largo: se llevan el espacio que sobra
         private static readonly System.Collections.Generic.HashSet<string> Anchas = new System.Collections.Generic.HashSet<string>
-            { "nombre", "producto", "cliente", "razon_social", "equipo_descripcion", "concepto", "correo", "empleado", "proveedor", "categoria", "campo2", "proveedor_sugerido" };
+            { "nombre", "producto", "cliente", "que_cambio", "razon_social", "equipo_descripcion", "concepto", "correo", "empleado", "proveedor", "categoria", "campo2", "proveedor_sugerido" };
 
         /// <summary>Encabezados legibles y formato de moneda/fecha según el nombre de columna.</summary>
         public static void Formatear(DataGridView g)
